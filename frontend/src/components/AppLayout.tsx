@@ -17,6 +17,12 @@ export default function AppLayout() {
           Inventory Manager
         </Link>
 
+        <nav className="main-nav">
+          <Link to="/">Dashboard</Link>
+          <Link to="/products">Products</Link>
+          <Link to="/categories">Categories</Link>
+        </nav>
+
         <div className="header-user">
           <span>
             {auth?.user.username} · {auth?.user.role}

@@ -1,5 +1,9 @@
 package com.inventory.management.config;
 
+import org.springframework.security.config.Customizer;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import com.inventory.management.security.JwtAuthenticationFilter;
 import com.inventory.management.service.CustomUserDetailsService;
 import com.inventory.management.service.JwtService;
@@ -31,6 +35,33 @@ public class SecurityConfig {
     }
 
     @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+
+        CorsConfiguration configuration = new CorsConfiguration();
+
+        configuration.setAllowedOrigins(
+                List.of("http://localhost:5173")
+        );
+
+        configuration.setAllowedMethods(
+                List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+        );
+
+        configuration.setAllowedHeaders(
+                List.of("Authorization", "Content-Type")
+        );
+
+        configuration.setAllowCredentials(false);
+
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration("/**", configuration);
+
+        return source;
+    }
+
+    @Bean
     public AuthenticationManager authenticationManager(
             CustomUserDetailsService userDetailsService,
             PasswordEncoder passwordEncoder) {
@@ -55,6 +86,10 @@ public class SecurityConfig {
                         jwtService,
                         userDetailsService
                 );
+
+        http
+                .cors(Customizer.withDefaults())
+                .csrf(AbstractHttpConfigurer::disable);
 
         http
                 .csrf(AbstractHttpConfigurer::disable)
@@ -92,7 +127,8 @@ public class SecurityConfig {
                         ).authenticated()
 
                         // Only ADMIN can manage users
-                        .requestMatchers("/api/users/**").hasRole("ADMIN")
+                        .requestMatchers("/api/users", "/api/users/**")
+                        .hasRole("ADMIN")
 
                         // All roles can read API data
                         .requestMatchers(
