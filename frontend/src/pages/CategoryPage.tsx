@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { useAuth } from "../auth/AuthContext";
 
 import {
   getCategories,
@@ -21,6 +22,12 @@ function getError(error: unknown) {
 }
 
 export default function CategoryPage() {
+  const { auth } = useAuth();
+
+  const canManage =
+    auth?.user.role === "ADMIN" ||
+    auth?.user.role === "MANAGER";
+
   const [categories, setCategories] = useState<Category[]>([]);
   const [name, setName] = useState("");
 
@@ -52,6 +59,8 @@ export default function CategoryPage() {
   }, []);
 
   function startCreate() {
+    if (!canManage) return;
+
     setName("");
     setEditingId(null);
     setError("");
@@ -60,6 +69,8 @@ export default function CategoryPage() {
   }
 
   function startEdit(category: Category) {
+    if (!canManage) return;
+
     setName(category.name);
     setEditingId(category.id);
     setError("");
@@ -69,6 +80,8 @@ export default function CategoryPage() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (!canManage) return;
 
     const categoryName = name.trim();
 
@@ -109,6 +122,8 @@ export default function CategoryPage() {
   }
 
   async function handleDelete(id: number) {
+    if (!canManage) return;
+
     const confirmed = window.confirm(
       "Are you sure you want to delete this category?"
     );
@@ -139,15 +154,23 @@ export default function CategoryPage() {
           <p>Organize products by category.</p>
         </div>
 
-        <button className="primary-button" onClick={startCreate}>
-          + Add Category
-        </button>
+        {canManage && (
+          <button className="primary-button" onClick={startCreate}>
+            + Add Category
+          </button>
+        )}
       </div>
 
       {notice && <p className="notice">{notice}</p>}
       {error && <p className="error">{error}</p>}
 
-      {showForm && (
+      {!canManage && (
+        <p className="permission-notice">
+          You have read-only access to categories.
+        </p>
+      )}
+
+      {showForm && canManage && (
         <form className="panel category-form" onSubmit={handleSubmit}>
           <h2>
             {editingId !== null ? "Edit Category" : "Create Category"}
@@ -196,7 +219,7 @@ export default function CategoryPage() {
                 <tr>
                   <th>ID</th>
                   <th>Category Name</th>
-                  <th>Actions</th>
+                  {canManage && <th>Actions</th>}
                 </tr>
               </thead>
 
@@ -205,23 +228,26 @@ export default function CategoryPage() {
                   <tr key={category.id}>
                     <td>{category.id}</td>
                     <td>{category.name}</td>
-                    <td>
-                      <div className="action-buttons">
-                        <button
-                          className="secondary-button"
-                          onClick={() => startEdit(category)}
-                        >
-                          Edit
-                        </button>
 
-                        <button
-                          className="danger-button"
-                          onClick={() => handleDelete(category.id)}
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </td>
+                    {canManage && (
+                      <td>
+                        <div className="action-buttons">
+                          <button
+                            className="secondary-button"
+                            onClick={() => startEdit(category)}
+                          >
+                            Edit
+                          </button>
+
+                          <button
+                            className="danger-button"
+                            onClick={() => handleDelete(category.id)}
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>

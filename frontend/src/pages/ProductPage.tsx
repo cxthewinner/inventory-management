@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { useAuth } from "../auth/AuthContext";
 
 import {
   getProducts,
@@ -37,6 +38,12 @@ function getError(error: unknown) {
 }
 
 export default function ProductPage() {
+  const { auth } = useAuth();
+
+  const canManage =
+    auth?.user.role === "ADMIN" ||
+    auth?.user.role === "MANAGER";
+
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
 
@@ -76,6 +83,8 @@ export default function ProductPage() {
   }, []);
 
   function startCreate() {
+    if (!canManage) return;
+
     setForm(emptyForm);
     setEditingId(null);
     setError("");
@@ -84,6 +93,8 @@ export default function ProductPage() {
   }
 
   function startEdit(product: Product) {
+    if (!canManage) return;
+
     setForm({
       sku: product.sku,
       name: product.name,
@@ -100,6 +111,9 @@ export default function ProductPage() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (!canManage) return;
+
     setError("");
     setNotice("");
 
@@ -146,6 +160,8 @@ export default function ProductPage() {
   }
 
   async function handleDelete(id: number) {
+    if (!canManage) return;
+
     const confirmed = window.confirm(
       "Are you sure you want to delete this product?"
     );
@@ -189,17 +205,25 @@ export default function ProductPage() {
           <p>Manage your products and product information.</p>
         </div>
 
-        <button className="primary-button" onClick={startCreate}>
-          + Add Product
-        </button>
+        {canManage && (
+          <button className="primary-button" onClick={startCreate}>
+            + Add Product
+          </button>
+        )}
       </div>
 
       {notice && <p className="notice">{notice}</p>}
       {error && <p className="error">{error}</p>}
 
-      {showForm && (
+      {!canManage && (
+        <p className="permission-notice">
+          You have read-only access to products.
+        </p>
+      )}
+
+      {showForm && canManage && (
         <form className="panel product-form" onSubmit={handleSubmit}>
-          <h2>{editingId ? "Edit Product" : "Create Product"}</h2>
+          <h2>{editingId !== null ? "Edit Product" : "Create Product"}</h2>
 
           <div className="form-grid">
             <label>
@@ -312,7 +336,7 @@ export default function ProductPage() {
                   <th>Name</th>
                   <th>Category</th>
                   <th>Price</th>
-                  <th>Actions</th>
+                  {canManage && <th>Actions</th>}
                 </tr>
               </thead>
 
@@ -322,29 +346,34 @@ export default function ProductPage() {
                     <td>{product.id}</td>
                     <td>{product.sku}</td>
                     <td>{product.name}</td>
+
                     <td>
                       {categories.find(
                         (c) => c.id === product.categoryId
                       )?.name ?? "Unknown"}
                     </td>
-                    <td>{Number(product.price).toFixed(2)}</td>
-                    <td>
-                      <div className="action-buttons">
-                        <button
-                          className="secondary-button"
-                          onClick={() => startEdit(product)}
-                        >
-                          Edit
-                        </button>
 
-                        <button
-                          className="danger-button"
-                          onClick={() => handleDelete(product.id)}
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </td>
+                    <td>{Number(product.price).toFixed(2)}</td>
+
+                    {canManage && (
+                      <td>
+                        <div className="action-buttons">
+                          <button
+                            className="secondary-button"
+                            onClick={() => startEdit(product)}
+                          >
+                            Edit
+                          </button>
+
+                          <button
+                            className="danger-button"
+                            onClick={() => handleDelete(product.id)}
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>
