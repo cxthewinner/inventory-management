@@ -24,11 +24,33 @@ export default function AppLayout() {
         </Link>
 
         <nav className="main-nav">
-          <NavLink to="/" end>Dashboard</NavLink>
-          <NavLink to="/products">Products</NavLink>
-          <NavLink to="/categories">Categories</NavLink>
-          <NavLink to="/warehouses">Warehouses</NavLink>
-          <NavLink to="/inventory">Inventory</NavLink>
+          <NavLink to="/" end>
+            Dashboard
+          </NavLink>
+
+          <NavLink to="/products">
+            Products
+          </NavLink>
+
+          <NavLink to="/categories">
+            Categories
+          </NavLink>
+
+          <NavLink to="/warehouses">
+            Warehouses
+          </NavLink>
+
+          <NavLink to="/inventory">
+            Inventory
+          </NavLink>
+
+          <NavLink to="/transactions">
+            Transactions
+          </NavLink>
+
+          <NavLink to="/transfers">
+            Transfers
+          </NavLink>
         </nav>
 
         <div className="header-user">
