@@ -384,3 +384,141 @@ button:disabled {
     width: 100%;
   }
 }
+
+/* Active Navigation */
+
+.main-nav {
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.main-nav a.active {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+/* Inventory Statistics */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-card span {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.stat-card strong {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.warning-text {
+  color: #d97706;
+}
+
+.danger-text {
+  color: #dc2626;
+}
+
+/* Inventory Filters */
+
+.inventory-filters {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 16px;
+}
+
+.inventory-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.inventory-filters input,
+.inventory-filters select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: white;
+  color: #1f2937;
+}
+
+.inventory-filters button {
+  min-height: 40px;
+}
+
+/* Stock Status */
+
+.stock-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stock-normal {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.stock-low {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.stock-out {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Read-only Permissions */
+
+.permission-notice {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Responsive Inventory Layout */
+
+@media (max-width: 850px) {
+  .inventory-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .inventory-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+

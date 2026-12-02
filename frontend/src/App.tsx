@@ -13,6 +13,8 @@ import RegisterPage from "./pages/RegisterPage";
 import DashboardPage from "./pages/DashboardPage";
 import ProductPage from "./pages/ProductPage";
 import CategoryPage from "./pages/CategoryPage";
+import WarehousePage from "./pages/WarehousePage";
+import InventoryPage from "./pages/InventoryPage";
 
 import AppLayout from "./components/AppLayout";
 
@@ -47,6 +49,16 @@ export default function App() {
                 path="/categories"
                 element={<CategoryPage />}
               />
+
+              <Route
+                path="/warehouses"
+                element={<WarehousePage />}
+              />
+
+              <Route
+                path="/inventory"
+                element={<InventoryPage />}
+              />
             </Route>
           </Route>
 
@@ -59,4 +71,3 @@ export default function App() {
     </BrowserRouter>
   );
 }
-

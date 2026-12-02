@@ -1,4 +1,10 @@
-import { Link, Outlet, useNavigate } from "react-router-dom";
+import {
+  NavLink,
+  Link,
+  Outlet,
+  useNavigate,
+} from "react-router-dom";
+
 import { useAuth } from "../auth/AuthContext";
 
 export default function AppLayout() {
@@ -18,9 +24,11 @@ export default function AppLayout() {
         </Link>
 
         <nav className="main-nav">
-          <Link to="/">Dashboard</Link>
-          <Link to="/products">Products</Link>
-          <Link to="/categories">Categories</Link>
+          <NavLink to="/" end>Dashboard</NavLink>
+          <NavLink to="/products">Products</NavLink>
+          <NavLink to="/categories">Categories</NavLink>
+          <NavLink to="/warehouses">Warehouses</NavLink>
+          <NavLink to="/inventory">Inventory</NavLink>
         </nav>
 
         <div className="header-user">
