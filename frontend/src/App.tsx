@@ -17,6 +17,7 @@ import WarehousePage from "./pages/WarehousePage";
 import InventoryPage from "./pages/InventoryPage";
 import TransactionPage from "./pages/TransactionPage";
 import TransferPage from "./pages/TransferPage";
+import UserManagementPage from "./pages/UserManagementPage";
 
 import AppLayout from "./components/AppLayout";
 
@@ -37,40 +38,14 @@ export default function App() {
 
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
-              <Route
-                path="/"
-                element={<DashboardPage />}
-              />
-
-              <Route
-                path="/products"
-                element={<ProductPage />}
-              />
-
-              <Route
-                path="/categories"
-                element={<CategoryPage />}
-              />
-
-              <Route
-                path="/warehouses"
-                element={<WarehousePage />}
-              />
-
-              <Route
-                path="/inventory"
-                element={<InventoryPage />}
-              />
-
-              <Route
-                path="/transactions"
-                element={<TransactionPage />}
-              />
-
-              <Route
-                path="/transfers"
-                element={<TransferPage />}
-              />
+              <Route path="/" element={<DashboardPage />} />
+              <Route path="/products" element={<ProductPage />} />
+              <Route path="/categories" element={<CategoryPage />} />
+              <Route path="/warehouses" element={<WarehousePage />} />
+              <Route path="/inventory" element={<InventoryPage />} />
+              <Route path="/transactions" element={<TransactionPage />} />
+              <Route path="/transfers" element={<TransferPage />} />
+              <Route path="/users" element={<UserManagementPage />} />
             </Route>
           </Route>
 
