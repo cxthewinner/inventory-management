@@ -58,3 +58,9 @@ Thumbs.db
 *.key
 *.jks
 *.keystore
+
+# Docker environment secrets
+.env
+.env.*
+!.env.example
+frontend/.env.local

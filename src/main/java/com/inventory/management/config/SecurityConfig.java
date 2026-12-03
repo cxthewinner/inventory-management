@@ -40,7 +40,10 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-                List.of("http://localhost:5173")
+                List.of("http://localhost:5173",
+                        "http://localhost:18080",
+                        "http://127.0.0.1:18080"
+                        )
         );
 
         configuration.setAllowedMethods(
