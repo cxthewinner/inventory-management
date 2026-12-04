@@ -64,3 +64,54 @@ Thumbs.db
 .env.*
 !.env.example
 frontend/.env.local
+
+# ==============================
+# Sensitive configuration
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Java build output
+# ==============================
+target/
+*.class
+*.jar
+*.jar.original
+
+# ==============================
+# Frontend build output
+# ==============================
+node_modules/
+dist/
+frontend/.env.local
+
+# ==============================
+# Database backups
+# ==============================
+inventory-backup.sql
+*-backup.sql
+*.dump
+
+# ==============================
+# IDE configuration
+# ==============================
+.idea/
+.vscode/
+*.iml
+
+# ==============================
+# Logs and temporary files
+# ==============================
+*.log
+*.tmp
+
+# ==============================
+# Operating system files
+# ==============================
+.DS_Store
+Thumbs.db
+
+# Keep Maven Wrapper if present
+!.mvn/wrapper/maven-wrapper.jar
